@@ -1,0 +1,160 @@
+/* resumen.css — Panel de usuarios registrados en tiempo real */
+
+.resumen-wrapper {
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+  animation: fadeUp 0.5s ease 0.15s both;
+}
+
+.resumen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.resumen-titulo {
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 0 rgba(74,222,128,0.5);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(74,222,128,0.5); }
+  70%  { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+  100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); }
+}
+
+.resumen-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* Tabla */
+.tabla-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.tabla-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tabla-usuarios thead tr {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+
+.tabla-usuarios th {
+  text-align: left;
+  padding: 11px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tabla-usuarios tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+.tabla-usuarios tbody tr:last-child {
+  border-bottom: none;
+}
+
+.tabla-usuarios tbody tr:hover {
+  background: var(--surface2);
+}
+
+.tabla-usuarios td {
+  padding: 12px 16px;
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.td-nombre {
+  font-weight: 500;
+}
+
+.td-correo {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.td-edad {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.td-fecha {
+  font-size: 11px;
+  color: var(--text-hint);
+  font-family: var(--font-mono);
+}
+
+.btn-eliminar {
+  background: transparent;
+  border: 1px solid rgba(248,113,113,0.25);
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-eliminar:hover {
+  background: var(--danger-bg);
+  border-color: rgba(248,113,113,0.5);
+}
+
+/* Estado vacío / cargando */
+.tabla-estado {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-hint);
+  font-size: 13px;
+}
+
+.tabla-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 0.75rem;
+}
+
+/* Fila nueva con animación */
+.fila-nueva {
+  animation: highlightRow 1.5s ease both;
+}
+
+@keyframes highlightRow {
+  from { background: rgba(200,242,106,0.08); }
+  to   { background: transparent; }
+}

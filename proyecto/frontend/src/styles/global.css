@@ -1,0 +1,62 @@
+/* global.css — Variables y estilos base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:            #0f0f10;
+  --surface:       #18181b;
+  --surface2:      #222228;
+  --border:        rgba(255,255,255,0.08);
+  --border-focus:  rgba(255,255,255,0.22);
+  --text:          #f0eff0;
+  --text-muted:    #888891;
+  --text-hint:     #55555f;
+  --accent:        #c8f26a;
+  --accent-dark:   #9ec44a;
+  --danger:        #f87171;
+  --danger-bg:     rgba(248,113,113,0.08);
+  --success:       #4ade80;
+  --success-bg:    rgba(74,222,128,0.08);
+  --warning:       #fbbf24;
+  --radius:        10px;
+  --radius-lg:     16px;
+  --font-sans:     'DM Sans', sans-serif;
+  --font-mono:     'DM Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(ellipse, rgba(200,242,106,0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
